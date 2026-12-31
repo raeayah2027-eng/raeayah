@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رعاية | تمريض منزلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #0d5e58;
+      --primary-light: #e6f4f1;
+      --accent: #0284c7;
+      --call: #0369a1;
+      --call-dark: #075985;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1eb857;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .logo-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-call-nav {
+      background: var(--call);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-call-nav:hover {
+      background: var(--call-dark);
+    }
+
+    .btn-wa-nav {
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-wa-nav:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0e7490 100%);
+      color: #fff;
+      padding: 68px 20px 76px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero h2 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      color: #ccfbf1;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--whatsapp);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-call-hero {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-call-hero:hover {
+      background: #f0fdfa;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Section */
+    .section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 56px 20px;
+    }
+
+    /* Neutral Community Support Banner (No yellow) */
+    .support-banner {
+      max-width: 1110px;
+      margin: -34px auto 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-right: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .support-banner .icon-box {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .support-banner h4 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .support-banner p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-header h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .service-card.featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .service-icon {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .service-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .service-note {
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .service-bottom {
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .price small {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .price-custom {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--call-dark);
+    }
+
+    .btn-call-full {
+      width: 100%;
+      background: var(--call);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-call-full:hover {
+      background: var(--call-dark);
+    }
+
+    /* Direct WhatsApp Booking Box */
+    .booking-box {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      max-width: 780px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .booking-box h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .booking-box p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .booking-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .booking-form label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.98rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .booking-form input:focus,
+    .booking-form select:focus,
+    .booking-form textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn-wa-submit {
+      grid-column: 1 / -1;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .btn-wa-submit:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-item {
+      background: var(--bg);
+      padding: 22px 18px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: 0.2s ease;
+      display: block;
+    }
+
+    .contact-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .contact-item .icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .contact-item h4 {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-item .number {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .contact-item .hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--call);
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .contact-item.wa-card .number,
+    .contact-item.wa-card .hint {
+      color: var(--whatsapp-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.95rem;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    /* Floating Buttons */
+    .floating-actions {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 200;
+    }
+
+    .float-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .float-wa {
+      background: var(--whatsapp);
+    }
+
+    .float-call {
+      background: var(--call);
+    }
+
+    @media (max-width: 768px) {
+      nav,
+      .btn-call-nav {
+        display: none;
+      }
+      .support-banner {
+        flex-direction: column;
+        text-align: center;
+        border-right: 1px solid #cbd5e1;
+        border-top: 4px solid var(--primary);
+        margin: -26px 16px 10px;
+      }
+      .booking-form {
+        grid-template-columns: 1fr;
+      }
+      .contact-box,
+      .booking-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <div class="logo-icon">+</div>
+        <div class="logo-text">
+          <h1>رعاية</h1>
+          <span>لأن صحتك مسؤوليتنا</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#services">الخدمات والأسعار</a>
+        <a href="#booking">الحجز</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn-call-nav" href="tel:01017905991">اتصل الآن</a>
+        <a class="btn-wa-nav" href="https://wa.me/201010758706" target="_blank">
+          واتساب
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="badge">خدمات تمريض منزلي متكاملة على أعلى مستوى</div>
+      <h2>رعاية</h2>
+      <div class="tagline">لأن صحتك مسؤوليتنا</div>
+      <p>
+        نوفر لك جميع خدمات التمريض المنزلي والرعاية الصحية الكاملة في راحة منزلك بدقة وأمانة وأسعار واضحة ومناسبة.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-call-hero" href="tel:01017905991">
+          📞 اتصل الآن
+        </a>
+        <a class="btn btn-primary" href="#booking">
+          💬 احجز عبر واتساب
+        </a>
+        <a class="btn btn-outline" href="#services">
+          الخدمات والأسعار
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Support Note (Neutral Tone, No Yellow) -->
+  <div class="support-banner">
+    <div class="icon-box">🩺</div>
+    <div>
+      <h4>تقديرنا للظروف</h4>
+      <p>
+        نراعي كل أسرة وظروفها؛ لو الحالة محتاجة دعم أو ترتيب خاص، تواصل معانا بخصوصية تامة وهنكون في ضهركم على قد ما نقدر.
+      </p>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <h3>خدماتنا والأسعار</h3>
+      <p>اختر الخدمة المناسبة واضغط على «اتصل الآن» للتواصل الفوري</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </section>
+
+  <!-- Direct WhatsApp Booking (Without Prices) -->
+  <section class="section" id="booking">
+    <div class="booking-box">
+      <h3>حجز سريع عبر واتساب</h3>
+      <p>اكتب بياناتك وهينقلك للواتساب مباشرة لإتمام الحجز بدون أي تسعير تلقائي</p>
+      <form class="booking-form" id="whatsappBookingForm">
+        <div>
+          <label for="patientName">الاسم</label>
+          <input type="text" id="patientName" placeholder="اكتب اسمك أو اسم الحالة" required />
+        </div>
+        <div>
+          <label for="area">المنطقة / العنوان</label>
+          <input type="text" id="area" placeholder="مثال: السنبلاوين - شارع..." required />
+        </div>
+        <div class="full">
+          <label for="serviceSelect">الخدمة المطلوبة</label>
+          <select id="serviceSelect">
+            <option value="حجامة (حسب الطلب والرغبة - يُرجى الحجز مسبقاً)">حجامة (حسب الطلب والرغبة - حجز مسبق)</option>
+            <option value="كانيولا">كانيولا</option>
+            <option value="قسطرة بولية">قسطرة بولية</option>
+            <option value="جلسة استنشاق">جلسة استنشاق</option>
+            <option value="اختبار حساسية وتركيبه">اختبار حساسية وتركيبه</option>
+            <option value="غيار على القرح والبامبرز">غيار على القرح والبامبرز</option>
+            <option value="قياس السكر">قياس السكر</option>
+            <option value="قياس الضغط">قياس الضغط</option>
+            <option value="قياس ضربات القلب ومعدل التنفس ونسبة الأكسجين">قياس ضربات القلب ومعدل التنفس ونسبة الأكسجين</option>
+            <option value="السكر والضغط معاً">السكر والضغط معاً</option>
+            <option value="بيات مع الحالة 12 ساعة">بيات مع الحالة 12 ساعة</option>
+            <option value="التغيير على الجروح البسيطة وفك الخياطة">التغيير على الجروح البسيطة وفك الخياطة</option>
+            <option value="سحب التحاليل">سحب التحاليل</option>
+            <option value="سحب التحاليل وتوصيلها لأفضل المعامل">سحب التحاليل وتوصيلها لأفضل المعامل</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="notes">ملاحظات أو موعد مناسب</label>
+          <textarea id="notes" rows="3" placeholder="اكتب أي تفاصيل إضافية أو الموعد المناسب..."></textarea>
+        </div>
+        <button type="submit" class="btn-wa-submit">💬 إرسال الحجز على واتساب</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <h3>تواصل معنا</h3>
+      <p>اضغط على أي رقم للاتصال مباشرة أو مراسلتنا على واتساب</p>
+    </div>
+    <div class="contact-box">
+      <a href="tel:01017905991" class="contact-item">
+        <span class="icon">📞</span>
+        <h4>رقم الهاتف الأول</h4>
+        <span class="number">01017905991</span>
+        <span class="hint">اضغط للاتصال الآن</span>
+      </a>
+      <a href="tel:01017958799" class="contact-item">
+        <span class="icon">📞</span>
+        <h4>رقم الهاتف الثاني</h4>
+        <span class="number">01017958799</span>
+        <span class="hint">اضغط للاتصال الآن</span>
+      </a>
+      <a href="https://wa.me/201010758706" target="_blank" class="contact-item wa-card">
+        <span class="icon">💬</span>
+        <h4>واتساب</h4>
+        <span class="number">01010758706</span>
+        <span class="hint">اضغط لفتح واتساب</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 <strong>رعاية</strong> - للتمريض المنزلي | لأن صحتك مسؤوليتنا</p>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <div class="floating-actions">
+    <a href="tel:01017905991" class="float-btn float-call" title="اتصل الآن">📞</a>
+    <a href="https://wa.me/201010758706" target="_blank" class="float-btn float-wa" title="واتساب">💬</a>
+  </div>
+
+  <script>
+    const services = [
+      { title: "كانيولا", price: 80, icon: "💉" },
+      { title: "قسطرة بولية", price: 350, icon: "🩺" },
+      { title: "جلسة استنشاق", price: 100, icon: "🫁" },
+      { title: "اختبار حساسية وتركيبه", price: 70, icon: "🧪" },
+      { title: "غيار على القرح والبامبرز", price: 400, icon: "🩹" },
+      { title: "قياس السكر", price: 50, icon: "🩸" },
+      { title: "قياس الضغط", price: 30, icon: "❤️" },
+      { title: "قياس ضربات القلب ومعدل التنفس في الدقيقة ونسبة الأكسجين في الدم", price: 60, icon: "💓" },
+      { title: "السكر والضغط معاً", price: 70, icon: "📊" },
+      {
+        title: "بيات مع الحالة 12 ساعة شاملة الغيار على القرح والكير كامل وإعطاء العلاجات كاملة وجميع القياسات والطعام والرايل",
+        price: 900,
+        icon: "🌙",
+        featured: true
+      },
+      { title: "التغيير على الجروح البسيطة وفك الخياطة", price: 150, icon: "🧰" },
+      { title: "سحب التحاليل", price: 100, icon: "🧬" },
+      {
+        title: "سحب التحاليل + توصيلها إلى أفضل المعامل والحصول على أدق النتائج",
+        price: 150,
+        note: "غير ثمن التحاليل نفسها",
+        icon: "🏥"
+      },
+      {
+        title: "حجامة (حسب الطلب والرغبة - يُرجى الحجز مسبقاً)",
+        price: null,
+        note: "تُحدَّد بالتواصل المسبق",
+        icon: "🫧"
+      }
+    ];
+
+    const grid = document.getElementById("servicesGrid");
+    const callNumber = "01017905991";
+    const waNumber = "201010758706";
+
+    services.forEach(service => {
+      const card = document.createElement("div");
+      card.className = `service-card${service.featured ? " featured" : ""}`;
+      card.innerHTML = `
+        <div class="service-top">
+          <div class="service-icon">${service.icon}</div>
+          <div>
+            <div class="service-title">${service.title}</div>
+            ${service.note ? `<span class="service-note">${service.note}</span>` : ""}
+          </div>
+        </div>
+        <div class="service-bottom">
+          <div class="price-row">
+            <span class="price-label">${service.price !== null ? "سعر الخدمة" : "النظام"}</span>
+            ${
+              service.price !== null
+                ? `<div class="price">${service.price} <small>ج.م</small></div>`
+                : `<div class="price-custom">حسب الطلب والحجز المسبق</div>`
+            }
+          </div>
+          <a class="btn-call-full" href="tel:${callNumber}">📞 اتصل الآن</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    document.getElementById("whatsappBookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("patientName").value.trim();
+      const area = document.getElementById("area").value.trim();
+      const service = document.getElementById("serviceSelect").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      let message = `مرحباً شركة رعاية، أرغب في حجز خدمة تمريض منزلي:\n`;
+      message += `• الاسم: ${name}\n`;
+      message += `• المنطقة: ${area}\n`;
+      message += `• الخدمة: ${service}`;
+      if (notes) {
+        message += `\n• ملاحظات: ${notes}`;
+      }
+
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
